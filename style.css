@@ -1,0 +1,488 @@
+:root {
+  --primary: #0d6efd;
+  --primary-600: #0b5ed7;
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --success: #28a745;
+  --success-600: #218838;
+}
+
+.hidden {
+  display: none !important;
+}
+
+body {
+  font-family: 'Prompt', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", 'Prompt', sans-serif;
+  background: radial-gradient(1000px 500px at 10% -10%, #eaf2ff 0%, rgba(234, 242, 255, 0) 60%),
+    radial-gradient(800px 400px at 110% 10%, #f2fbf5 0%, rgba(242, 251, 245, 0) 60%),
+    var(--bg);
+  color: var(--text);
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.payment-form {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  border: 1px solid var(--border);
+}
+
+h2 {
+  color: var(--text);
+  text-align: center;
+  margin: 4px 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+input,
+select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 6px;
+  background: #fff;
+  color: var(--text);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.12);
+}
+
+.btn,
+button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.05s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+button:hover {
+  background-color: var(--primary-600);
+  box-shadow: 0 6px 16px rgba(13, 110, 253, 0.25);
+}
+
+.btn:active,
+button:active {
+  transform: translateY(1px);
+}
+
+/* Fix button and select height inside input-group */
+.input-group {
+  align-items: stretch;
+}
+
+.input-group .btn,
+.input-group button {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 10px 14px;
+  border-radius: 0 10px 10px 0;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-left: none;
+  box-sizing: border-box;
+}
+
+.input-group .form-select,
+.input-group .form-control {
+  padding: 10px 12px;
+  margin-bottom: 0;
+  border: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+.input-group .form-select {
+  border-radius: 10px 0 0 10px;
+}
+
+.input-group .form-control {
+  border-radius: 10px 0 0 10px;
+}
+
+#qrcode,
+#receiveQrcode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 8px;
+}
+
+canvas {
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.06);
+}
+
+.download-btn,
+.btn-success {
+  margin-top: 12px;
+  background-color: var(--success);
+}
+
+.download-btn:hover,
+.btn-success:hover {
+  background-color: var(--success-600);
+}
+
+.tab-navigation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 6px 0 18px;
+  background: #f1f5ff;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid #e6efff;
+}
+
+.tab-navigation a {
+  padding: 10px 14px;
+  text-decoration: none;
+  color: var(--muted);
+  text-align: center;
+  transition: all 0.2s ease;
+  border-radius: 10px;
+}
+
+.tab-navigation a.active {
+  background-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+}
+
+.tab-navigation a:hover:not(.active) {
+  background-color: #e9f1ff;
+}
+
+.saved-info {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background-color: #e8f5e9;
+  border-left: 4px solid #4caf50;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.share-btn {
+  margin-top: 10px;
+  margin-left: 10px;
+  background-color: #9c27b0;
+}
+
+.share-btn:hover {
+  background-color: #7b1fa2;
+}
+
+.form-section {
+  margin-bottom: 18px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fafbff;
+}
+
+.form-section h3 {
+  color: var(--text);
+  font-size: 16px;
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.bank-details {
+  margin-top: 20px;
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.bank-details h3 {
+  color: var(--text);
+  font-size: 16px;
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.bank-detail-row {
+  display: flex;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.bank-detail-label {
+  flex: 0 0 120px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.bank-detail-value {
+  flex: 1;
+}
+
+.payment-method-selector {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.payment-method-selector h3 {
+  color: var(--text);
+  font-size: 16px;
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.payment-option {
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+}
+
+.payment-option input[type="radio"] {
+  margin-right: 10px;
+}
+
+.payment-option label {
+  font-weight: 500;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Responsive tweaks */
+@media (max-width: 420px) {
+  .payment-form {
+    padding: 18px;
+  }
+
+  .tab-navigation {
+    gap: 6px;
+  }
+}
+
+/* Bank Grid Styles */
+.bank-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.bank-option-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+}
+
+.bank-option-card:hover {
+  border-color: var(--primary);
+  background-color: #f0f7ff;
+}
+
+.bank-option-card.selected {
+  border-color: var(--primary);
+  background-color: #e6f2ff;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.bank-color-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+.bank-name-text {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Bank Colors */
+.bank-kbank .bank-color-dot {
+  background-color: #138f2d;
+}
+
+.bank-scb .bank-color-dot {
+  background-color: #4e2e7f;
+}
+
+.bank-ktb .bank-color-dot {
+  background-color: #1ba5e1;
+}
+
+.bank-bbl .bank-color-dot {
+  background-color: #1e4598;
+}
+
+.bank-bay .bank-color-dot {
+  background-color: #fec43b;
+}
+
+.bank-ttb .bank-color-dot {
+  background-color: #002d63;
+}
+
+.bank-gsb .bank-color-dot {
+  background-color: #eb198d;
+}
+
+.bank-other .bank-color-dot {
+  background-color: #999;
+}
+
+/* Input Group Alignment Fixes */
+.input-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.input-group .form-control {
+  flex: 1;
+  margin-bottom: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.input-group .btn,
+.input-group button {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Form Check (Checkbox) Alignment */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 0;
+}
+
+.form-check .form-check-input {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.form-check .form-check-label {
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+/* Save account options section */
+.save-options-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.save-options-box .form-check:not(:last-child) {
+  margin-bottom: 8px;
+}
+
+/* Bank Logo Styles */
+.bank-logo-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  padding: 8px;
+}
+
+.bank-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bank-abbr {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bank-emoji {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Adjust bank card for logo */
+.bank-option-card {
+  min-height: 80px;
+  padding: 10px 6px;
+}
